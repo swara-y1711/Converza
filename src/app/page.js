@@ -1,17 +1,155 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Sidebar from "@/components/layout/Sidebar";
+import ConversationList from "@/components/inbox/ConversationList";
+import ChatWindow from "@/components/inbox/ChatWindow";
+import CustomerDetails from "@/components/inbox/CustomerDetails";
+import initialConversations from "@/components/inbox/conversations";
+import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
+import styles from "./page.module.css";
+
+const customerReplies = [
+  "Thanks for getting back to me!",
+  "That sounds good. Could you tell me a little more?",
+  "I’ll take a look and get back to you shortly.",
+  "Great, thanks for sharing those details.",
+];
+
+function getCurrentTime() {
+  return new Intl.DateTimeFormat("en", {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date());
+}
 
 export default function Home() {
   const [view, setView] = useState("inbox");
+  const [selectedId, setSelectedId] = useState("aarav-sharma");
+  const [conversations, setConversations] = useState(initialConversations);
+  const [pendingReplies, setPendingReplies] = useState({});
+  const pendingReplyTimers = useRef(new Set());
+  const selectedConversation = conversations.find(
+    (conversation) => conversation.id === selectedId,
+  );
+
+  useEffect(
+    () => () => {
+      pendingReplyTimers.current.forEach((timerId) => window.clearTimeout(timerId));
+      pendingReplyTimers.current.clear();
+    },
+    [],
+  );
+
+  function handleSendMessage(conversationId, messageText) {
+    const time = getCurrentTime();
+    const message = {
+      id: crypto.randomUUID(),
+      sender: "business",
+      text: messageText,
+      time,
+    };
+
+    setConversations((currentConversations) =>
+      currentConversations.map((conversation) =>
+        conversation.id === conversationId
+          ? {
+              ...conversation,
+              messages: [...conversation.messages, message],
+              preview: messageText,
+              time,
+            }
+          : conversation,
+      ),
+    );
+
+    setPendingReplies((currentReplies) => ({
+      ...currentReplies,
+      [conversationId]: (currentReplies[conversationId] || 0) + 1,
+    }));
+
+    const replyIndex = Array.from(messageText).reduce(
+      (total, character) => total + character.charCodeAt(0),
+      0,
+    ) % customerReplies.length;
+    const timerId = window.setTimeout(() => {
+      pendingReplyTimers.current.delete(timerId);
+
+      const replyTime = getCurrentTime();
+      const reply = {
+        id: crypto.randomUUID(),
+        sender: "customer",
+        text: customerReplies[replyIndex],
+        time: replyTime,
+      };
+
+      setConversations((currentConversations) =>
+        currentConversations.map((conversation) =>
+          conversation.id === conversationId
+            ? {
+                ...conversation,
+                messages: [...conversation.messages, reply],
+                preview: reply.text,
+                time: replyTime,
+              }
+            : conversation,
+        ),
+      );
+      setPendingReplies((currentReplies) => {
+        const remainingReplies = (currentReplies[conversationId] || 1) - 1;
+
+        if (remainingReplies <= 0) {
+          const { [conversationId]: removedReply, ...otherReplies } =
+            currentReplies;
+          return otherReplies;
+        }
+
+        return { ...currentReplies, [conversationId]: remainingReplies };
+      });
+    }, 1250);
+
+    pendingReplyTimers.current.add(timerId);
+  }
+
+  function handleStatusChange(conversationId, status) {
+    if (!LEAD_STATUSES.includes(status)) {
+      return;
+    }
+
+    setConversations((currentConversations) =>
+      currentConversations.map((conversation) =>
+        conversation.id === conversationId
+          ? { ...conversation, status }
+          : conversation,
+      ),
+    );
+  }
 
   return (
     <div className="app-layout">
       <Sidebar view={view} setView={setView} />
 
-      <main className="main-content">
-        {view === "inbox" && <h1>Inbox</h1>}
+      <main
+        className={`main-content ${view === "inbox" ? styles.inboxMain : ""}`}
+      >
+        {view === "inbox" && (
+          <>
+            <ConversationList
+              conversations={conversations}
+              selectedId={selectedId}
+              onSelectConversation={setSelectedId}
+            />
+            <ChatWindow
+              conversation={selectedConversation}
+              onSendMessage={handleSendMessage}
+              isTyping={Boolean(pendingReplies[selectedId])}
+            />
+            <CustomerDetails
+              conversation={selectedConversation}
+              onStatusChange={handleStatusChange}
+            />
+          </>
+        )}
         {view === "leads" && <h1>Leads</h1>}
         {view === "automations" && <h1>Automations</h1>}
       </main>

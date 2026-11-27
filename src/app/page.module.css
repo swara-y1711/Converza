@@ -18,6 +18,22 @@
   background-color: var(--background);
 }
 
+.inboxMain {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.chatPlaceholder {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  place-items: center;
+  background: var(--bg);
+  color: var(--muted);
+}
+
 .main {
   display: flex;
   flex: 1;
