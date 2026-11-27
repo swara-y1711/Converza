@@ -20,6 +20,7 @@ export default function CustomerDetails({ conversation, onStatusChange }) {
     .join("");
   const optionalDetails = [
     { label: "Company", value: conversation.company },
+    { label: "Email", value: conversation.email },
     { label: "Lead source", value: conversation.leadSource },
     { label: "Estimated deal value", value: conversation.estimatedDealValue },
   ].filter(

@@ -5,6 +5,7 @@ import Sidebar from "@/components/layout/Sidebar";
 import ConversationList from "@/components/inbox/ConversationList";
 import ChatWindow from "@/components/inbox/ChatWindow";
 import CustomerDetails from "@/components/inbox/CustomerDetails";
+import Leads from "@/components/leads/Leads";
 import initialConversations from "@/components/inbox/conversations";
 import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
 import styles from "./page.module.css";
@@ -125,6 +126,35 @@ export default function Home() {
     );
   }
 
+  function handleAddLead(leadDetails) {
+    const newLead = {
+      id: crypto.randomUUID(),
+      name: leadDetails.name.trim(),
+      phone: leadDetails.phone.trim(),
+      email: leadDetails.email?.trim() || "",
+      company: leadDetails.company?.trim() || "",
+      leadSource: leadDetails.leadSource || "Other",
+      estimatedDealValue:
+        leadDetails.estimatedDealValue === "" ||
+        leadDetails.estimatedDealValue === undefined
+          ? ""
+          : Number(leadDetails.estimatedDealValue),
+      status: LEAD_STATUSES.includes(leadDetails.status)
+        ? leadDetails.status
+        : "New",
+      preview: "No messages yet",
+      time: "Just now",
+      unreadCount: 0,
+      messages: [],
+    };
+
+    setConversations((currentConversations) => [
+      newLead,
+      ...currentConversations,
+    ]);
+    setSelectedId(newLead.id);
+  }
+
   return (
     <div className="app-layout">
       <Sidebar view={view} setView={setView} />
@@ -150,7 +180,16 @@ export default function Home() {
             />
           </>
         )}
-        {view === "leads" && <h1>Leads</h1>}
+        {view === "leads" && (
+          <Leads
+            conversations={conversations}
+            onAddLead={handleAddLead}
+            onSelectLead={(leadId) => {
+              setSelectedId(leadId);
+              setView("inbox");
+            }}
+          />
+        )}
         {view === "automations" && <h1>Automations</h1>}
       </main>
     </div>
