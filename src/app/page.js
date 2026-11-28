@@ -6,6 +6,7 @@ import ConversationList from "@/components/inbox/ConversationList";
 import ChatWindow from "@/components/inbox/ChatWindow";
 import CustomerDetails from "@/components/inbox/CustomerDetails";
 import Leads from "@/components/leads/Leads";
+import Automations from "@/components/automations/Automations";
 import initialConversations from "@/components/inbox/conversations";
 import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
 import styles from "./page.module.css";
@@ -190,7 +191,7 @@ export default function Home() {
             }}
           />
         )}
-        {view === "automations" && <h1>Automations</h1>}
+        {view === "automations" && <Automations />}
       </main>
     </div>
   );
