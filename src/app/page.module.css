@@ -14,6 +14,13 @@
   overflow: hidden;
 }
 
+.chatPanelTransition {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
 @media (min-width: 769px) {
   .inboxMobileColumn {
     display: contents;

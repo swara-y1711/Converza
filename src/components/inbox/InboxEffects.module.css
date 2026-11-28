@@ -1,0 +1,142 @@
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(
+    100deg,
+    var(--surface-2) 25%,
+    color-mix(in srgb, var(--text) 10%, var(--surface-2)) 45%,
+    var(--surface-2) 65%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 11px;
+  padding: 13px 10px;
+}
+
+.skeletonAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.skeletonDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.skeletonLine {
+  width: 76%;
+  height: 9px;
+}
+
+.skeletonShort {
+  width: 57%;
+}
+
+.skeletonTiny {
+  width: 38%;
+  height: 7px;
+}
+
+.skeletonTime {
+  width: 28px;
+  height: 7px;
+  margin-top: 4px;
+}
+
+.skeletonMessages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 24px clamp(16px, 5vw, 56px);
+}
+
+.skeletonBubble {
+  height: 55px;
+  border-radius: 13px;
+}
+
+.skeletonBubbleLeft {
+  width: min(52%, 340px);
+  border-top-left-radius: 4px;
+}
+
+.skeletonBubbleRight {
+  width: min(62%, 410px);
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+}
+
+.typingIndicator {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 3px;
+}
+
+.typingIndicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typingBounce 0.9s ease-in-out infinite;
+}
+
+.typingIndicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typingIndicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1100;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .typingIndicator span {
+    animation: none;
+  }
+}

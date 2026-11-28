@@ -6,8 +6,12 @@
   min-width: 280px;
   height: 100%;
   overflow: hidden;
-  background: var(--panel);
+  background: var(--surface);
   border-right: 1px solid var(--border);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
 }
 
 .header {
@@ -31,9 +35,9 @@
   flex: 0 0 36px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--fs-icon);
   cursor: pointer;
 }
 
@@ -43,7 +47,7 @@
 
 .menuButton:focus-visible,
 .conversation:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -57,7 +61,7 @@
 
 .heading {
   color: var(--text);
-  font-size: 17px;
+  font-size: var(--fs-inbox-heading);
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -70,7 +74,7 @@
   flex: 0 0 auto;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-contrast);
   font-weight: 700;
 }
 
@@ -78,7 +82,7 @@
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 .searchBox {
@@ -89,12 +93,13 @@
   padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
 }
 
 .searchBox:focus-within {
-  border-color: var(--accent);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
 }
 
 .searchIcon {
@@ -126,7 +131,7 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-base);
 }
 
 .searchBox input::placeholder {
@@ -158,18 +163,20 @@
   background: transparent;
   color: inherit;
   text-align: left;
-  transition: background 150ms ease;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
 }
 
 .conversation:hover {
-  background: var(--card);
+  background: var(--surface-2);
 }
 
 .conversation.selected {
-  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+  background: var(--surface-2);
 }
 
-.conversation.selected::before {
+.activeBar {
   position: absolute;
   top: 10px;
   bottom: 10px;
@@ -177,7 +184,6 @@
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: var(--accent);
-  content: "";
 }
 
 .avatar {
@@ -187,9 +193,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 16%, var(--card));
-  color: var(--accent);
-  font-size: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -213,14 +219,14 @@
 
 .name {
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--fs-base);
   font-weight: 600;
 }
 
 .phone,
 .preview {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .preview {
@@ -229,36 +235,36 @@
 
 .status {
   margin-top: 6px;
-  padding: 3px 7px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--card);
-  font-size: 10px;
+  background: var(--surface-2);
+  font-size: var(--fs-xs);
   line-height: 1.2;
 }
 
 .statusNew {
-  border-color: color-mix(in srgb, var(--muted) 32%, var(--border));
-  background: color-mix(in srgb, var(--muted) 9%, var(--card));
-  color: var(--muted);
+  border-color: color-mix(in srgb, var(--status-new) 55%, transparent);
+  background: color-mix(in srgb, var(--status-new) 12%, transparent);
+  color: var(--status-new);
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-contacted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-contacted) 12%, transparent);
   color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-interested) 55%, transparent);
+  background: color-mix(in srgb, var(--status-interested) 12%, transparent);
   color: var(--status-interested);
 }
 
 .statusConverted {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  background: color-mix(in srgb, var(--accent) 10%, var(--card));
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
 }
 
 .meta {
@@ -271,21 +277,32 @@
 
 .time {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 
 .unreadCount {
   min-width: 18px;
-  height: 18px;
+  height: 20px;
   padding: 0 5px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
+  animation: unreadPulse 2s ease-out infinite;
+}
+
+@keyframes unreadPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  65%,
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
 }
 
 .emptyState {
   padding: 28px 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   text-align: center;
 }
 

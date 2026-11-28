@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import StatusBadge from "./StatusBadge";
+import { MessageSkeleton, TypingIndicator } from "./InboxEffects";
 import { getLeadStatus, getLeadStatusClassName } from "./leadStatuses";
 import styles from "./ChatWindow.module.css";
 
@@ -8,11 +11,13 @@ export default function ChatWindow({
   conversation,
   onSendMessage,
   isTyping = false,
+  isLoading = false,
   onBack,
   onOpenDetails,
 }) {
   const [messageText, setMessageText] = useState("");
   const messagesEndRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion() !== false;
   const initials = conversation?.name
     .split(" ")
     .map((part) => part[0])
@@ -79,14 +84,10 @@ export default function ChatWindow({
           <span className={styles.phone}>{conversation.phone}</span>
         </div>
         <span className={styles.channel}>WhatsApp</span>
-        <span
-          className={`${styles.status} ${getLeadStatusClassName(
-            status,
-            styles,
-          )}`}
-        >
-          {status}
-        </span>
+        <StatusBadge
+          status={status}
+          className={`${styles.status} ${getLeadStatusClassName(status, styles)}`}
+        />
         {onOpenDetails && (
           <button
             type="button"
@@ -100,33 +101,51 @@ export default function ChatWindow({
       </header>
 
       <div className={styles.messages} aria-live="polite">
-        {conversation.messages.map((message) => {
-          const isOutgoing = message.sender === "business";
+        {isLoading ? (
+          <MessageSkeleton />
+        ) : (
+          <>
+            <div className={styles.dateSeparator}>Today</div>
+            {conversation.messages.map((message) => {
+              const isOutgoing = message.sender === "business";
 
-          return (
-            <div
-              key={message.id}
-              className={`${styles.messageRow} ${
-                isOutgoing ? styles.outgoingRow : styles.incomingRow
-              }`}
-            >
-              <div
-                className={`${styles.bubble} ${
-                  isOutgoing ? styles.outgoing : styles.incoming
-                }`}
-              >
-                <p className={styles.messageText}>{message.text}</p>
-                <time className={styles.messageTime}>{message.time}</time>
+              return (
+                <motion.div
+                  key={message.id}
+                  className={`${styles.messageRow} ${
+                    isOutgoing ? styles.outgoingRow : styles.incomingRow
+                  }`}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 12, scale: 0.97 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 400, damping: 30 }
+                  }
+                >
+                  <div
+                    className={`${styles.bubble} ${
+                      isOutgoing ? styles.outgoing : styles.incoming
+                    }`}
+                  >
+                    <p className={styles.messageText}>{message.text}</p>
+                    <time className={styles.messageTime}>{message.time}</time>
+                  </div>
+                </motion.div>
+              );
+            })}
+            {isTyping && (
+              <div className={`${styles.messageRow} ${styles.incomingRow}`}>
+                <div className={`${styles.bubble} ${styles.incoming}`}>
+                  <TypingIndicator />
+                </div>
               </div>
-            </div>
-          );
-        })}
-        {isTyping && (
-          <div className={`${styles.messageRow} ${styles.incomingRow}`}>
-            <div className={`${styles.bubble} ${styles.incoming} ${styles.typing}`}>
-              Typing...
-            </div>
-          </div>
+            )}
+          </>
         )}
         <div ref={messagesEndRef} />
       </div>

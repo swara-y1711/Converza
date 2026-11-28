@@ -6,6 +6,7 @@ import {
   getLeadStatusClassName,
   LEAD_STATUSES,
 } from "@/components/inbox/leadStatuses";
+import StatusBadge from "@/components/inbox/StatusBadge";
 import AddLeadModal from "./AddLeadModal";
 import styles from "./Leads.module.css";
 
@@ -187,14 +188,10 @@ export default function Leads({
                     <td className={styles.phone}>{lead.phone}</td>
                     <td>{lead.leadSource || "—"}</td>
                     <td>
-                      <span
-                        className={`${styles.statusBadge} ${getLeadStatusClassName(
-                          status,
-                          styles,
-                        )}`}
-                      >
-                        {status}
-                      </span>
+                      <StatusBadge
+                        status={status}
+                        className={`${styles.statusBadge} ${getLeadStatusClassName(status, styles)}`}
+                      />
                     </td>
                     <td>
                       {lead.estimatedDealValue === "" ||

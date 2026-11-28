@@ -4,6 +4,7 @@ import {
   getLeadStatusClassName,
   LEAD_STATUSES,
 } from "./leadStatuses";
+import StatusBadge from "./StatusBadge";
 
 export default function CustomerDetails({ conversation, onStatusChange, onBack }) {
   if (!conversation) {
@@ -69,14 +70,10 @@ export default function CustomerDetails({ conversation, onStatusChange, onBack }
         <h3 className={styles.sectionHeading} id="lead-status-heading">
           Lead status
         </h3>
-        <span
-          className={`${styles.statusBadge} ${getLeadStatusClassName(
-            status,
-            styles,
-          )}`}
-        >
-          {status}
-        </span>
+        <StatusBadge
+          status={status}
+          className={`${styles.statusBadge} ${getLeadStatusClassName(status, styles)}`}
+        />
         <label className={styles.statusLabel} htmlFor="customer-lead-status">
           Update status
         </label>

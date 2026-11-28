@@ -5,6 +5,7 @@ import { getLeadStatus } from "@/components/inbox/leadStatuses";
 import {
   AUTOMATIONS_STORAGE_KEY,
   CONVERSATIONS_STORAGE_KEY,
+  FOLLOW_UPS_STORAGE_KEY,
   THEME_STORAGE_KEY,
 } from "./storageKeys";
 
@@ -282,3 +283,40 @@ export function createAutomationsStore(initialAutomations) {
     },
   });
 }
+
+function sanitizeFollowUp(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) {
+    return null;
+  }
+
+  const id = typeof item.id === "string" ? item.id.trim() : "";
+  const leadId = typeof item.leadId === "string" ? item.leadId.trim() : "";
+  const task = typeof item.task === "string" ? item.task.trim() : "";
+  const dueDate = typeof item.dueDate === "string" ? item.dueDate : "";
+  const status =
+    item.status === "Pending" || item.status === "Completed"
+      ? item.status
+      : null;
+
+  if (!id || !leadId || !task || !dueDate || !status) {
+    return null;
+  }
+
+  return { id, leadId, task, dueDate, status };
+}
+
+export const followUpsStore = createLocalStorageStore({
+  key: FOLLOW_UPS_STORAGE_KEY,
+  fallback: [],
+  parse(raw, fallback) {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return fallback;
+    }
+
+    return parsed.map(sanitizeFollowUp).filter(Boolean);
+  },
+  serialize(followUps) {
+    return JSON.stringify(followUps);
+  },
+});

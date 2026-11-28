@@ -17,7 +17,7 @@
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 15px;
-  background: var(--panel);
+  background: var(--surface);
   box-shadow: var(--shadow);
   animation: modalIn 180ms ease-out;
 }
@@ -38,19 +38,19 @@
 .eyebrow,
 .fieldLabel {
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 650;
   letter-spacing: 0.1em;
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .heading {
   margin-top: 9px;
   color: var(--text);
-  font-size: 20px;
+  font-size: var(--fs-modal-heading);
   font-weight: 700;
   letter-spacing: -0.025em;
 }
@@ -58,7 +58,7 @@
 .description {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.55;
 }
 
@@ -70,9 +70,9 @@
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
-  font-size: 23px;
+  font-size: var(--fs-icon-close-large);
   line-height: 1;
   transition:
     border-color 140ms ease,
@@ -81,13 +81,13 @@
 }
 
 .closeButton:hover {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  border-color: var(--focus);
+  background: var(--surface-2);
   color: var(--text);
 }
 
 .closeButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -108,21 +108,21 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 9px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
 .active {
-  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
-  background: color-mix(in srgb, var(--accent) 8%, var(--card));
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
 }
 
 .paused {
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
 }
 
@@ -150,21 +150,21 @@
 .sectionIndex {
   padding-top: 1px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.05em;
 }
 
 .sectionHeading {
   color: var(--text);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 650;
 }
 
 .sectionText {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.55;
 }
 
@@ -185,11 +185,11 @@
 
 .sentCount {
   flex: 0 0 auto;
-  padding: 5px 8px;
+  padding: 5px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -198,9 +198,9 @@
   padding: 14px 15px;
   border: 1px solid var(--border);
   border-radius: 10px 10px 10px 3px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
@@ -208,14 +208,14 @@
 .personalizationNote {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
 }
 
 .emptyState {
   padding: 28px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 @keyframes fadeIn {

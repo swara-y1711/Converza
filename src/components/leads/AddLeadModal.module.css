@@ -16,7 +16,7 @@
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--panel);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -31,7 +31,7 @@
 
 .heading {
   color: var(--text);
-  font-size: 20px;
+  font-size: var(--fs-modal-heading);
   font-weight: 700;
   letter-spacing: -0.025em;
 }
@@ -39,7 +39,7 @@
 .subtitle {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -51,9 +51,9 @@
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
-  font-size: 23px;
+  font-size: var(--fs-icon-close-large);
   line-height: 1;
   transition:
     border-color 150ms ease,
@@ -61,7 +61,7 @@
 }
 
 .closeButton:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: var(--focus);
   color: var(--text);
 }
 
@@ -88,12 +88,12 @@
 
 .field label {
   color: var(--text);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
 .field label span {
-  color: var(--accent);
+  color: var(--danger);
 }
 
 .field input,
@@ -107,7 +107,7 @@
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-base);
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease;
@@ -119,29 +119,29 @@
 
 .field input:focus,
 .field select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 12%, transparent);
 }
 
 .field input[aria-invalid="true"] {
-  border-color: var(--accent);
+  border-color: var(--danger);
 }
 
 .field select option {
-  background: var(--panel);
+  background: var(--surface);
   color: var(--text);
 }
 
 .fieldError,
 .submitError {
-  color: var(--accent);
-  font-size: 10px;
+  color: var(--danger);
+  font-size: var(--fs-xs);
   line-height: 1.4;
 }
 
 .submitError {
   margin-top: 16px;
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .footer {
@@ -160,7 +160,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--fs-base);
   font-weight: 650;
   transition:
     border-color 150ms ease,
@@ -169,7 +169,7 @@
 }
 
 .cancelButton {
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
 }
 
@@ -180,7 +180,7 @@
 .submitButton {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-contrast);
 }
 
 .submitButton:hover:not(:disabled) {
@@ -197,7 +197,7 @@
 .cancelButton:focus-visible,
 .submitButton:focus-visible,
 .closeButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

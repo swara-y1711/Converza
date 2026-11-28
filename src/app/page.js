@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Sidebar from "@/components/layout/Sidebar";
 import ConversationList from "@/components/inbox/ConversationList";
 import ChatWindow from "@/components/inbox/ChatWindow";
 import CustomerDetails from "@/components/inbox/CustomerDetails";
+import { Toast } from "@/components/inbox/InboxEffects";
+import FollowUps from "@/components/followups/FollowUps";
 import Leads from "@/components/leads/Leads";
 import Automations from "@/components/automations/Automations";
 import initialConversations from "@/components/inbox/conversations";
 import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
-import { createConversationsStore, useStoredState } from "@/lib/storage";
+import {
+  createConversationsStore,
+  followUpsStore,
+  useStoredState,
+} from "@/lib/storage";
 import styles from "./page.module.css";
 
 const conversationsStore = createConversationsStore(initialConversations);
@@ -32,11 +39,16 @@ export default function Home() {
   const [view, setView] = useState("inbox");
   const [selectedId, setSelectedId] = useState("aarav-sharma");
   const [conversations, setConversations] = useStoredState(conversationsStore);
+  const [followUps, setFollowUps] = useStoredState(followUpsStore);
   const [pendingReplies, setPendingReplies] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [toast, setToast] = useState("");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [mobileInboxView, setMobileInboxView] = useState("list"); // "list" | "chat" | "details"
   const [isMobile, setIsMobile] = useState(false);
   const pendingReplyTimers = useRef(new Set());
+  const toastTimer = useRef(null);
+  const shouldReduceMotion = useReducedMotion() !== false;
 
   const selectedConversation = conversations.find(
     (conversation) => conversation.id === selectedId,
@@ -52,10 +64,18 @@ export default function Home() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    const timerId = window.setTimeout(() => setIsLoading(false), 600);
+    return () => window.clearTimeout(timerId);
+  }, []);
+
   useEffect(
     () => () => {
       pendingReplyTimers.current.forEach((timerId) => window.clearTimeout(timerId));
       pendingReplyTimers.current.clear();
+      if (toastTimer.current !== null) {
+        window.clearTimeout(toastTimer.current);
+      }
     },
     [],
   );
@@ -125,7 +145,7 @@ export default function Home() {
 
         return { ...currentReplies, [conversationId]: remainingReplies };
       });
-    }, 1250);
+    }, 1500);
 
     pendingReplyTimers.current.add(timerId);
   }
@@ -142,6 +162,15 @@ export default function Home() {
           : conversation,
       ),
     );
+
+    setToast(`Status updated to ${status}`);
+    if (toastTimer.current !== null) {
+      window.clearTimeout(toastTimer.current);
+    }
+    toastTimer.current = window.setTimeout(() => {
+      setToast("");
+      toastTimer.current = null;
+    }, 2000);
   }
 
   function handleAddLead(leadDetails) {
@@ -173,6 +202,28 @@ export default function Home() {
     setSelectedId(newLead.id);
   }
 
+  function handleAddFollowUp({ leadId, task, dueDate }) {
+    const followUp = {
+      id: crypto.randomUUID(),
+      leadId,
+      task: task.trim(),
+      dueDate,
+      status: "Pending",
+    };
+
+    setFollowUps((currentFollowUps) => [followUp, ...currentFollowUps]);
+  }
+
+  function handleCompleteFollowUp(followUpId) {
+    setFollowUps((currentFollowUps) =>
+      currentFollowUps.map((followUp) =>
+        followUp.id === followUpId
+          ? { ...followUp, status: "Completed" }
+          : followUp,
+      ),
+    );
+  }
+
   function handleSelectConversation(conversationId) {
     setSelectedId(conversationId);
     if (isMobile) {
@@ -202,16 +253,32 @@ export default function Home() {
                 selectedId={selectedId}
                 onSelectConversation={handleSelectConversation}
                 onOpenMenu={() => setIsSidebarOpen(true)}
+                isLoading={isLoading}
               />
             )}
             {(!isMobile || mobileInboxView === "chat") && (
-              <ChatWindow
-                conversation={selectedConversation}
-                onSendMessage={handleSendMessage}
-                isTyping={Boolean(pendingReplies[selectedId])}
-                onBack={isMobile ? () => setMobileInboxView("list") : undefined}
-                onOpenDetails={() => setMobileInboxView("details")}
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={selectedId}
+                  className={styles.chatPanelTransition}
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.18,
+                    ease: "easeOut",
+                  }}
+                >
+                  <ChatWindow
+                    conversation={selectedConversation}
+                    onSendMessage={handleSendMessage}
+                    isTyping={Boolean(pendingReplies[selectedId])}
+                    isLoading={isLoading}
+                    onBack={isMobile ? () => setMobileInboxView("list") : undefined}
+                    onOpenDetails={() => setMobileInboxView("details")}
+                  />
+                </motion.div>
+              </AnimatePresence>
             )}
             {(!isMobile || mobileInboxView === "details") && (
               <CustomerDetails
@@ -234,10 +301,20 @@ export default function Home() {
             onOpenMenu={() => setIsSidebarOpen(true)}
           />
         )}
+        {view === "followups" && (
+          <FollowUps
+            conversations={conversations}
+            followUps={followUps}
+            onAddFollowUp={handleAddFollowUp}
+            onCompleteFollowUp={handleCompleteFollowUp}
+            onOpenMenu={() => setIsSidebarOpen(true)}
+          />
+        )}
         {view === "automations" && (
           <Automations onOpenMenu={() => setIsSidebarOpen(true)} />
         )}
       </main>
+      <Toast message={toast} />
     </div>
   );
 }

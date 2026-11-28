@@ -7,7 +7,11 @@
   height: 100%;
   overflow-y: auto;
   border-left: 1px solid var(--border);
-  background: var(--panel);
+  background: var(--surface);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
 }
 
 .panelHeader {
@@ -21,7 +25,7 @@
 
 .panelHeading {
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--fs-details-heading);
   font-weight: 650;
 }
 
@@ -34,9 +38,9 @@
   flex: 0 0 32px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--fs-base);
   cursor: pointer;
 }
 
@@ -53,9 +57,9 @@
   flex: 0 0 32px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--fs-icon);
   cursor: pointer;
 }
 
@@ -65,7 +69,7 @@
 
 .backButton:focus-visible,
 .closeButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -87,16 +91,16 @@
   margin-bottom: 12px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 16%, var(--card));
-  color: var(--accent);
-  font-size: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-base);
   font-weight: 700;
 }
 
 .name {
   max-width: 100%;
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--fs-base);
   font-weight: 650;
   overflow-wrap: anywhere;
 }
@@ -104,7 +108,7 @@
 .phone {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 .section {
@@ -118,46 +122,46 @@
 .sectionHeading {
   margin-bottom: 2px;
   color: var(--text);
-  font-size: 12px;
+  font-size: var(--fs-base);
   font-weight: 650;
 }
 
 .statusBadge {
   align-self: flex-start;
-  padding: 4px 8px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   line-height: 1.2;
 }
 
 .statusNew {
-  border-color: color-mix(in srgb, var(--muted) 32%, var(--border));
-  background: color-mix(in srgb, var(--muted) 9%, var(--card));
-  color: var(--muted);
+  border-color: color-mix(in srgb, var(--status-new) 55%, transparent);
+  background: color-mix(in srgb, var(--status-new) 12%, transparent);
+  color: var(--status-new);
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-contacted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-contacted) 12%, transparent);
   color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-interested) 55%, transparent);
+  background: color-mix(in srgb, var(--status-interested) 12%, transparent);
   color: var(--status-interested);
 }
 
 .statusConverted {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  background: color-mix(in srgb, var(--accent) 10%, var(--card));
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
 }
 
 .statusLabel {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .statusSelect {
@@ -167,18 +171,19 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   outline: 0;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-base);
 }
 
 .statusSelect:focus {
-  border-color: var(--accent);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
 }
 
 .statusSelect option {
-  background: var(--panel);
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -196,12 +201,12 @@
 
 .detail dt {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .detail dd {
   color: var(--text);
-  font-size: 12px;
+  font-size: var(--fs-base);
   overflow-wrap: anywhere;
 }
 
@@ -209,7 +214,7 @@
   margin: auto;
   padding: 24px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   text-align: center;
 }

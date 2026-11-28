@@ -28,9 +28,9 @@
   flex: 0 0 38px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--fs-icon);
   cursor: pointer;
 }
 
@@ -39,13 +39,13 @@
 }
 
 .menuButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 .heading {
   color: var(--text);
-  font-size: 26px;
+  font-size: var(--fs-page-heading);
   font-weight: 700;
   letter-spacing: -0.03em;
 }
@@ -53,7 +53,7 @@
 .subtitle {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -68,8 +68,8 @@
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--accent);
-  color: var(--on-accent);
-  font-size: 11px;
+  color: var(--accent-contrast);
+  font-size: var(--fs-base);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -78,7 +78,7 @@
 }
 
 .addLeadButton span {
-  font-size: 17px;
+  font-size: var(--fs-icon-plus);
   font-weight: 500;
   line-height: 1;
 }
@@ -104,27 +104,27 @@
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--panel);
+  background: var(--surface);
   transition:
     border-color 150ms ease,
     transform 150ms ease;
 }
 
 .card:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-color: var(--focus);
   transform: translateY(-2px);
 }
 
 .label {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
 .value {
   margin-top: 18px;
   color: var(--text);
-  font-size: 30px;
+  font-size: var(--fs-stat);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -135,7 +135,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--panel);
+  background: var(--surface);
 }
 
 .tableHeader {
@@ -155,16 +155,16 @@
 
 .tableTitle {
   color: var(--text);
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 650;
 }
 
 .resultCount {
-  padding: 4px 8px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 .controls {
@@ -190,7 +190,7 @@
 
 .searchBox:focus-within,
 .filterControl:focus-within {
-  border-color: var(--accent);
+  border-color: var(--focus);
 }
 
 .searchIcon {
@@ -222,7 +222,7 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--fs-base);
 }
 
 .searchBox input::placeholder {
@@ -242,7 +242,7 @@
 
 .filterLabel {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-sm);
 }
 
 .filterControl select {
@@ -252,12 +252,12 @@
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--fs-base);
   cursor: pointer;
 }
 
 .filterControl option {
-  background: var(--panel);
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -276,32 +276,32 @@
 
 .table th {
   padding: 12px 18px;
-  background: color-mix(in srgb, var(--card) 65%, var(--panel));
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 
 .table td {
-  padding: 14px 18px;
+  padding: 18px 18px;
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-base);
 }
 
 .leadRow {
   cursor: pointer;
-  transition: background 140ms ease;
+  transition: background-color 180ms ease;
 }
 
 .leadRow:hover {
-  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
+  background: var(--surface-2);
 }
 
 .leadRow:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -319,15 +319,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 13%, var(--card));
-  color: var(--accent);
-  font-size: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .customerName {
   color: var(--text);
-  font-size: 12px;
+  font-size: var(--fs-base);
   font-weight: 600;
 }
 
@@ -338,35 +338,35 @@
 .statusBadge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 8px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
 .statusNew {
-  border-color: color-mix(in srgb, var(--muted) 32%, var(--border));
-  background: color-mix(in srgb, var(--muted) 9%, var(--card));
-  color: var(--muted);
+  border-color: color-mix(in srgb, var(--status-new) 55%, transparent);
+  background: color-mix(in srgb, var(--status-new) 12%, transparent);
+  color: var(--status-new);
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-contacted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-contacted) 12%, transparent);
   color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
-  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--status-interested) 55%, transparent);
+  background: color-mix(in srgb, var(--status-interested) 12%, transparent);
   color: var(--status-interested);
 }
 
 .statusConverted {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  background: color-mix(in srgb, var(--accent) 10%, var(--card));
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
 }
 
 .emptyCell {
@@ -391,14 +391,14 @@
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--fs-icon);
 }
 
 .emptyState h3 {
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -406,7 +406,7 @@
   max-width: 290px;
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -450,7 +450,7 @@
 
   .value {
     margin-top: 10px;
-    font-size: 24px;
+    font-size: var(--fs-stat-mobile);
   }
 
   .header {
@@ -459,7 +459,7 @@
   }
 
   .heading {
-    font-size: 22px;
+    font-size: var(--fs-mobile-heading);
   }
 
   .controls {

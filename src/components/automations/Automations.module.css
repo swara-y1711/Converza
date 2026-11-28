@@ -28,9 +28,9 @@
   flex: 0 0 38px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--fs-icon);
   cursor: pointer;
 }
 
@@ -39,21 +39,21 @@
 }
 
 .menuButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 .eyebrow {
   margin-bottom: 9px;
-  color: var(--accent);
-  font-size: 9px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.13em;
 }
 
 .heading {
   color: var(--text);
-  font-size: 27px;
+  font-size: var(--fs-automation-heading);
   font-weight: 700;
   letter-spacing: -0.035em;
 }
@@ -61,7 +61,7 @@
 .subtitle {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -78,7 +78,7 @@
   padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: var(--panel);
+  background: var(--surface);
 }
 
 .summaryIndex {
@@ -86,7 +86,7 @@
   top: 17px;
   right: 18px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
   opacity: 0.7;
@@ -94,14 +94,14 @@
 
 .summaryLabel {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
 .summaryValue {
   margin-top: 17px;
   color: var(--text);
-  font-size: 27px;
+  font-size: var(--fs-stat-large);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -117,7 +117,7 @@
 
 .sectionTitle {
   color: var(--text);
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 650;
   letter-spacing: -0.015em;
 }
@@ -125,17 +125,17 @@
 .sectionSubtitle {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
 .workflowCount {
   flex: 0 0 auto;
-  padding: 5px 9px;
+  padding: 5px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 .automationGrid {
@@ -151,7 +151,7 @@
   padding: 19px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--panel);
+  background: var(--surface);
   transition:
     border-color 160ms ease,
     transform 160ms ease,
@@ -160,8 +160,8 @@
 
 .automationCard:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
-  background: color-mix(in srgb, var(--card) 50%, var(--panel));
+  border-color: var(--focus);
+  background: color-mix(in srgb, var(--surface-2) 50%, var(--surface));
 }
 
 .cardTop {
@@ -177,11 +177,11 @@
   height: 36px;
   padding: 0 7px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  border: 1px solid var(--border);
   border-radius: 9px;
-  background: color-mix(in srgb, var(--accent) 7%, var(--card));
-  color: var(--accent);
-  font-size: 9px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -190,21 +190,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 8px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 
 .active {
-  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
-  background: color-mix(in srgb, var(--accent) 7%, var(--card));
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
 }
 
 .paused {
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--muted);
 }
 
@@ -221,7 +221,7 @@
 
 .automationName {
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--fs-base);
   font-weight: 650;
   letter-spacing: -0.015em;
 }
@@ -230,7 +230,7 @@
   min-height: 32px;
   margin-top: 5px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--fs-sm);
   line-height: 1.55;
 }
 
@@ -255,7 +255,7 @@
   align-items: center;
   gap: 7px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -268,13 +268,13 @@
 }
 
 .actionMarker {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--focus);
+  background: color-mix(in srgb, var(--focus) 18%, transparent);
 }
 
 .workflowStep p {
   color: var(--text);
-  font-size: 10px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -294,14 +294,14 @@
 
 .metricValue {
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .metricLabel {
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--fs-xs);
 }
 
 .cardActions {
@@ -319,7 +319,7 @@
   padding: 2px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--card);
+  background: var(--surface-2);
   cursor: pointer;
   transition:
     border-color 160ms ease,
@@ -329,17 +329,17 @@
 }
 
 .toggleOn {
-  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
-  background: color-mix(in srgb, var(--accent) 75%, var(--card));
+  border-color: color-mix(in srgb, var(--status-converted) 70%, var(--border));
+  background: color-mix(in srgb, var(--status-converted) 75%, var(--surface-2));
 }
 
 .toggleOff {
   border-color: var(--border);
-  background: var(--card);
+  background: var(--surface-2);
 }
 
 .toggle:hover {
-  border-color: var(--accent);
+  border-color: var(--focus);
 }
 
 .toggle:active {
@@ -347,9 +347,9 @@
 }
 
 .toggle:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 12%, transparent);
 }
 
 .toggleThumb {
@@ -376,27 +376,27 @@
   padding: 6px 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--card);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 11px;
+  font-size: var(--fs-base);
   font-weight: 600;
   cursor: pointer;
   transition: color 140ms ease, border-color 140ms ease;
 }
 
 .detailsButton:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--focus);
+  border-color: var(--focus);
 }
 
 .detailsButton span {
-  font-size: 14px;
+  font-size: var(--fs-base);
   line-height: 0.8;
 }
 
 .detailsButton:focus-visible {
   border-radius: 4px;
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -414,7 +414,7 @@
 
 @media (max-width: 600px) {
   .heading {
-    font-size: 23px;
+    font-size: var(--fs-mobile-automation-heading);
   }
 
   .summary {
@@ -430,16 +430,16 @@
   .summaryIndex {
     top: 14px;
     right: 14px;
-    font-size: 8px;
+    font-size: var(--fs-sm);
   }
 
   .summaryLabel {
-    font-size: 10px;
+    font-size: var(--fs-sm);
   }
 
   .summaryValue {
     margin-top: 8px;
-    font-size: 24px;
+    font-size: var(--fs-stat-mobile);
   }
 
   .sectionHeader {

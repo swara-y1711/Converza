@@ -1,0 +1,293 @@
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading {
+  color: var(--text);
+  font-size: var(--fs-page-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.menuButton {
+  display: none;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-icon);
+}
+
+.menuButton:focus-visible,
+.closeButton:focus-visible,
+.filterButton:focus-visible,
+.completeButton:focus-visible,
+.saveButton:focus-visible,
+.addButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.addButton,
+.saveButton {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.addButton:hover,
+.saveButton:hover:not(:disabled) {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filterButton {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-base);
+}
+
+.activeFilter {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 13px 16px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.table td {
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-base);
+}
+
+.table .leadName {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status {
+  display: inline-flex;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+}
+
+.pending {
+  border-color: color-mix(in srgb, var(--status-interested) 55%, transparent);
+  background: color-mix(in srgb, var(--status-interested) 12%, transparent);
+  color: var(--status-interested);
+}
+
+.completed {
+  border-color: color-mix(in srgb, var(--status-converted) 55%, transparent);
+  background: color-mix(in srgb, var(--status-converted) 12%, transparent);
+  color: var(--status-converted);
+}
+
+.completeButton {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--status-converted);
+  font-size: var(--fs-base);
+}
+
+.completeButton:hover {
+  text-decoration: underline;
+}
+
+.emptyState {
+  padding: 26px 16px !important;
+  text-align: center;
+}
+
+.modalOverlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  padding: 20px;
+  place-items: center;
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: min(100%, 420px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.modalHeading {
+  color: var(--text);
+  font-size: var(--fs-base);
+  font-weight: 650;
+}
+
+.closeButton {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-icon-close);
+}
+
+.modalForm {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.field select,
+.field textarea,
+.field input {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 400;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.fieldError {
+  color: var(--danger);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.field select:focus,
+.field textarea:focus,
+.field input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 12%, transparent);
+}
+
+.field select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.saveButton {
+  justify-self: end;
+}
+
+.saveButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .heading {
+    font-size: var(--fs-mobile-heading);
+  }
+
+  .modalOverlay {
+    padding: 12px;
+    place-items: end center;
+  }
+
+  .modal {
+    padding: 18px;
+  }
+}
