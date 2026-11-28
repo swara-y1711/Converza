@@ -284,16 +284,42 @@
   display: flex;
   width: 28px;
   height: 16px;
+  flex: 0 0 28px;
   align-items: center;
   padding: 2px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
 }
 
 .toggleOn {
-  transform: translateX(12px);
-  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+  background: color-mix(in srgb, var(--accent) 75%, var(--card));
+}
+
+.toggleOff {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .toggleThumb {
@@ -301,12 +327,14 @@
   height: 10px;
   border-radius: 50%;
   background: var(--muted);
+  transform: translateX(0);
   transition:
     transform 150ms ease,
     background 150ms ease;
 }
 
-.toggleOn {
+.toggleThumbOn {
+  transform: translateX(12px);
   background: var(--accent);
 }
 
@@ -392,6 +420,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .automationCard,
+  .toggle,
   .toggleThumb,
   .detailsButton {
     transition: none;

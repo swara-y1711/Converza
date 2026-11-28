@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
+import AutomationDetailsModal from "./AutomationDetailsModal";
 import styles from "./Automations.module.css";
 
-const automations = [
+const initialAutomations = [
   {
     id: "welcome-message",
     name: "Welcome Message",
@@ -8,6 +12,8 @@ const automations = [
     icon: "HI",
     trigger: "When a new lead is created",
     action: "Send a personalized welcome message",
+    sampleMessage:
+      "Hi {{first_name}}, thanks for reaching out! We’re glad you’re here. How can we help?",
     messagesSent: 248,
     active: true,
   },
@@ -18,6 +24,8 @@ const automations = [
     icon: "24h",
     trigger: "When a lead is marked Interested",
     action: "Send a follow-up message after 24 hours",
+    sampleMessage:
+      "Hi {{first_name}}, just checking in to see if you had any questions about what we discussed.",
     messagesSent: 126,
     active: true,
   },
@@ -28,6 +36,8 @@ const automations = [
     icon: "REM",
     trigger: "Before a scheduled appointment",
     action: "Send an appointment reminder",
+    sampleMessage:
+      "Hi {{first_name}}, a quick reminder about your appointment on {{appointment_date}} at {{appointment_time}}.",
     messagesSent: 84,
     active: false,
   },
@@ -38,12 +48,19 @@ const automations = [
     icon: "7D",
     trigger: "When a lead has been inactive for 7 days",
     action: "Send a re-engagement message",
+    sampleMessage:
+      "Hi {{first_name}}, it’s been a little while. Is there anything we can help you with?",
     messagesSent: 63,
     active: true,
   },
 ];
 
 export default function Automations() {
+  const [automations, setAutomations] = useState(initialAutomations);
+  const [selectedAutomationId, setSelectedAutomationId] = useState(null);
+  const selectedAutomation = automations.find(
+    (automation) => automation.id === selectedAutomationId,
+  );
   const summary = [
     { label: "Total Automations", value: automations.length },
     {
@@ -58,6 +75,16 @@ export default function Automations() {
       ),
     },
   ];
+
+  function toggleAutomation(automationId) {
+    setAutomations((currentAutomations) =>
+      currentAutomations.map((automation) =>
+        automation.id === automationId
+          ? { ...automation, active: !automation.active }
+          : automation,
+      ),
+    );
+  }
 
   return (
     <section className={styles.page} aria-labelledby="automations-heading">
@@ -148,22 +175,30 @@ export default function Automations() {
               </div>
 
               <div className={styles.cardActions}>
-                <span
-                  className={styles.toggle}
-                  role="img"
-                  aria-label={
-                    automation.active
-                      ? "Automation toggle on"
-                      : "Automation toggle off"
-                  }
+                <button
+                  className={`${styles.toggle} ${
+                    automation.active ? styles.toggleOn : styles.toggleOff
+                  }`}
+                  type="button"
+                  role="switch"
+                  aria-checked={automation.active}
+                  aria-label={`${
+                    automation.active ? "Pause" : "Activate"
+                  } ${automation.name}`}
+                  onClick={() => toggleAutomation(automation.id)}
                 >
                   <span
                     className={`${styles.toggleThumb} ${
-                      automation.active ? styles.toggleOn : ""
+                      automation.active ? styles.toggleThumbOn : ""
                     }`}
                   />
-                </span>
-                <button className={styles.detailsButton} type="button">
+                </button>
+                <button
+                  className={styles.detailsButton}
+                  type="button"
+                  onClick={() => setSelectedAutomationId(automation.id)}
+                  aria-label={`View details for ${automation.name}`}
+                >
                   Details
                   <span aria-hidden="true">→</span>
                 </button>
@@ -172,6 +207,12 @@ export default function Automations() {
           </article>
         ))}
       </div>
+      {selectedAutomationId && (
+        <AutomationDetailsModal
+          automation={selectedAutomation}
+          onClose={() => setSelectedAutomationId(null)}
+        />
+      )}
     </section>
   );
 }
