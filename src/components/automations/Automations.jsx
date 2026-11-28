@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createAutomationsStore, useStoredState } from "@/lib/storage";
 import AutomationDetailsModal from "./AutomationDetailsModal";
 import styles from "./Automations.module.css";
 
@@ -55,8 +56,10 @@ const initialAutomations = [
   },
 ];
 
-export default function Automations() {
-  const [automations, setAutomations] = useState(initialAutomations);
+const automationsStore = createAutomationsStore(initialAutomations);
+
+export default function Automations({ onOpenMenu }) {
+  const [automations, setAutomations] = useStoredState(automationsStore);
   const [selectedAutomationId, setSelectedAutomationId] = useState(null);
   const selectedAutomation = automations.find(
     (automation) => automation.id === selectedAutomationId,
@@ -89,14 +92,26 @@ export default function Automations() {
   return (
     <section className={styles.page} aria-labelledby="automations-heading">
       <header className={styles.pageHeader}>
-        <div>
-          <p className={styles.eyebrow}>WORKFLOW OVERVIEW</p>
-          <h1 className={styles.heading} id="automations-heading">
-            Automations
-          </h1>
-          <p className={styles.subtitle}>
-            Build smarter customer journeys with automated workflows.
-          </p>
+        <div className={styles.headerLeft}>
+          {onOpenMenu && (
+            <button
+              type="button"
+              className={styles.menuButton}
+              onClick={onOpenMenu}
+              aria-label="Open navigation menu"
+            >
+              &#9776;
+            </button>
+          )}
+          <div>
+            <p className={styles.eyebrow}>WORKFLOW OVERVIEW</p>
+            <h1 className={styles.heading} id="automations-heading">
+              Automations
+            </h1>
+            <p className={styles.subtitle}>
+              Build smarter customer journeys with automated workflows.
+            </p>
+          </div>
         </div>
       </header>
 

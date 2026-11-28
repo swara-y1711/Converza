@@ -13,6 +13,7 @@ export default function Leads({
   conversations = [],
   onSelectLead,
   onAddLead,
+  onOpenMenu,
 }) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -63,13 +64,25 @@ export default function Leads({
   return (
     <section className={styles.page} aria-labelledby="leads-heading">
       <header className={styles.header}>
-        <div>
-          <h1 className={styles.heading} id="leads-heading">
-            Leads
-          </h1>
-          <p className={styles.subtitle}>
-            Manage and track your customer pipeline.
-          </p>
+        <div className={styles.headerLeft}>
+          {onOpenMenu && (
+            <button
+              type="button"
+              className={styles.menuButton}
+              onClick={onOpenMenu}
+              aria-label="Open navigation menu"
+            >
+              &#9776;
+            </button>
+          )}
+          <div>
+            <h1 className={styles.heading} id="leads-heading">
+              Leads
+            </h1>
+            <p className={styles.subtitle}>
+              Manage and track your customer pipeline.
+            </p>
+          </div>
         </div>
         <button
           className={styles.addLeadButton}

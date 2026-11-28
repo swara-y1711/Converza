@@ -9,6 +9,7 @@ export default function ConversationList({
   conversations = initialConversations,
   selectedId,
   onSelectConversation,
+  onOpenMenu,
 }) {
   const [search, setSearch] = useState("");
   const unreadTotal = conversations.reduce(
@@ -28,11 +29,23 @@ export default function ConversationList({
   return (
     <aside className={styles.panel} aria-label="Conversation list">
       <header className={styles.header}>
-        <div className={styles.headingRow}>
-          <h2 className={styles.heading}>All Conversations</h2>
-          <span className={styles.unreadTotal} aria-label={`${unreadTotal} unread messages`}>
-            {unreadTotal}
-          </span>
+        <div className={styles.topBar}>
+          {onOpenMenu && (
+            <button
+              type="button"
+              className={styles.menuButton}
+              onClick={onOpenMenu}
+              aria-label="Open navigation menu"
+            >
+              &#9776;
+            </button>
+          )}
+          <div className={styles.headingRow}>
+            <h2 className={styles.heading}>All Conversations</h2>
+            <span className={styles.unreadTotal} aria-label={`${unreadTotal} unread messages`}>
+              {unreadTotal}
+            </span>
+          </div>
         </div>
 
         <label className={styles.searchBox}>

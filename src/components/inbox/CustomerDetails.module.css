@@ -10,12 +10,56 @@
   background: var(--panel);
 }
 
-.panelHeading {
-  padding: 21px 18px;
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border);
+}
+
+.panelHeading {
   color: var(--text);
   font-size: 14px;
   font-weight: 650;
+}
+
+.backButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: var(--border);
+}
+
+.closeButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--border);
 }
 
 .profile {
@@ -87,15 +131,15 @@
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, #78aef5 35%, var(--border));
-  background: color-mix(in srgb, #78aef5 10%, var(--card));
-  color: #78aef5;
+  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, #e6b85c 35%, var(--border));
-  background: color-mix(in srgb, #e6b85c 10%, var(--card));
-  color: #e6b85c;
+  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  color: var(--status-interested);
 }
 
 .statusConverted {
@@ -163,8 +207,24 @@
   text-align: center;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .panel {
-    display: none;
+    flex: 0 0 220px;
+    width: 220px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 900px) {
+  .backButton,
+  .closeButton {
+    display: inline-flex;
+  }
+
+  .panel {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    border-left: none;
   }
 }

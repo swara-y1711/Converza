@@ -26,6 +26,45 @@
   background: var(--panel);
 }
 
+.backButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: var(--border);
+}
+
+.infoButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.infoButton:hover {
+  background: var(--border);
+}
+
 .avatar {
   display: flex;
   width: 42px;
@@ -88,15 +127,15 @@
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, #78aef5 35%, var(--border));
-  background: color-mix(in srgb, #78aef5 10%, var(--card));
-  color: #78aef5;
+  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, #e6b85c 35%, var(--border));
-  background: color-mix(in srgb, #e6b85c 10%, var(--card));
-  color: #e6b85c;
+  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  color: var(--status-interested);
 }
 
 .statusConverted {
@@ -129,7 +168,7 @@
 
 .bubble {
   display: flex;
-  max-width: min(76%, 520px);
+  max-width: min(85%, 520px);
   flex-direction: column;
   gap: 6px;
   padding: 11px 14px 8px;
@@ -212,30 +251,52 @@
   font-size: 12px;
   font-weight: 700;
   transition: filter 150ms ease;
+  cursor: pointer;
 }
 
 .sendButton:hover {
   filter: brightness(0.94);
 }
 
-@media (max-width: 680px) {
-  .header {
-    gap: 9px;
-    padding-right: 12px;
-    padding-left: 12px;
+@media (max-width: 900px) {
+  .infoButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .backButton {
+    display: inline-flex;
   }
 
   .channel {
     display: none;
   }
 
+  .header {
+    gap: 8px;
+    padding: 12px 14px;
+    min-height: 64px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    font-size: 11px;
+  }
+
   .messages {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding: 16px 12px;
+    gap: 10px;
   }
 
   .composer {
-    padding-right: 12px;
-    padding-left: 12px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .bubble {
+    max-width: 88%;
   }
 }

@@ -9,7 +9,10 @@ import Leads from "@/components/leads/Leads";
 import Automations from "@/components/automations/Automations";
 import initialConversations from "@/components/inbox/conversations";
 import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
+import { createConversationsStore, useStoredState } from "@/lib/storage";
 import styles from "./page.module.css";
+
+const conversationsStore = createConversationsStore(initialConversations);
 
 const customerReplies = [
   "Thanks for getting back to me!",
@@ -28,12 +31,26 @@ function getCurrentTime() {
 export default function Home() {
   const [view, setView] = useState("inbox");
   const [selectedId, setSelectedId] = useState("aarav-sharma");
-  const [conversations, setConversations] = useState(initialConversations);
+  const [conversations, setConversations] = useStoredState(conversationsStore);
   const [pendingReplies, setPendingReplies] = useState({});
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [mobileInboxView, setMobileInboxView] = useState("list"); // "list" | "chat" | "details"
+  const [isMobile, setIsMobile] = useState(false);
   const pendingReplyTimers = useRef(new Set());
+
   const selectedConversation = conversations.find(
     (conversation) => conversation.id === selectedId,
   );
+
+  // Track screen size for responsive inbox view behavior
+  useEffect(() => {
+    function handleResize() {
+      setIsMobile(window.innerWidth <= 768);
+    }
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(
     () => () => {
@@ -156,30 +173,54 @@ export default function Home() {
     setSelectedId(newLead.id);
   }
 
+  function handleSelectConversation(conversationId) {
+    setSelectedId(conversationId);
+    if (isMobile) {
+      setMobileInboxView("chat");
+    }
+  }
+
   return (
     <div className="app-layout">
-      <Sidebar view={view} setView={setView} />
+      <Sidebar
+        view={view}
+        setView={setView}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
 
       <main
         className={`main-content ${view === "inbox" ? styles.inboxMain : ""}`}
       >
         {view === "inbox" && (
-          <>
-            <ConversationList
-              conversations={conversations}
-              selectedId={selectedId}
-              onSelectConversation={setSelectedId}
-            />
-            <ChatWindow
-              conversation={selectedConversation}
-              onSendMessage={handleSendMessage}
-              isTyping={Boolean(pendingReplies[selectedId])}
-            />
-            <CustomerDetails
-              conversation={selectedConversation}
-              onStatusChange={handleStatusChange}
-            />
-          </>
+          <div className={styles.inboxMobileColumn}>
+            {/* On desktop/tablet, all panels render (with CustomerDetails responsive at 900px).
+                On mobile (<=768px), we render only the current mobile view step */}
+            {(!isMobile || mobileInboxView === "list") && (
+              <ConversationList
+                conversations={conversations}
+                selectedId={selectedId}
+                onSelectConversation={handleSelectConversation}
+                onOpenMenu={() => setIsSidebarOpen(true)}
+              />
+            )}
+            {(!isMobile || mobileInboxView === "chat") && (
+              <ChatWindow
+                conversation={selectedConversation}
+                onSendMessage={handleSendMessage}
+                isTyping={Boolean(pendingReplies[selectedId])}
+                onBack={isMobile ? () => setMobileInboxView("list") : undefined}
+                onOpenDetails={() => setMobileInboxView("details")}
+              />
+            )}
+            {(!isMobile || mobileInboxView === "details") && (
+              <CustomerDetails
+                conversation={selectedConversation}
+                onStatusChange={handleStatusChange}
+                onBack={() => setMobileInboxView("chat")}
+              />
+            )}
+          </div>
         )}
         {view === "leads" && (
           <Leads
@@ -188,10 +229,14 @@ export default function Home() {
             onSelectLead={(leadId) => {
               setSelectedId(leadId);
               setView("inbox");
+              setMobileInboxView("chat");
             }}
+            onOpenMenu={() => setIsSidebarOpen(true)}
           />
         )}
-        {view === "automations" && <Automations />}
+        {view === "automations" && (
+          <Automations onOpenMenu={() => setIsSidebarOpen(true)} />
+        )}
       </main>
     </div>
   );

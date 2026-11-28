@@ -5,7 +5,7 @@ import {
   LEAD_STATUSES,
 } from "./leadStatuses";
 
-export default function CustomerDetails({ conversation, onStatusChange }) {
+export default function CustomerDetails({ conversation, onStatusChange, onBack }) {
   if (!conversation) {
     return (
       <aside className={styles.panel} aria-label="Customer details">
@@ -33,7 +33,29 @@ export default function CustomerDetails({ conversation, onStatusChange }) {
 
   return (
     <aside className={styles.panel} aria-label="Customer details">
-      <h2 className={styles.panelHeading}>Customer details</h2>
+      <div className={styles.panelHeader}>
+        {onBack && (
+          <button
+            type="button"
+            className={styles.backButton}
+            onClick={onBack}
+            aria-label="Back to chat"
+          >
+            &#8592;
+          </button>
+        )}
+        <h2 className={styles.panelHeading}>Customer details</h2>
+        {onBack && (
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onBack}
+            aria-label="Close customer details"
+          >
+            &times;
+          </button>
+        )}
+      </div>
 
       <section className={styles.profile}>
         <span className={styles.avatar} aria-hidden="true">

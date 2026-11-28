@@ -15,12 +15,38 @@
   border-bottom: 1px solid var(--border);
 }
 
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--border);
+}
+
 .headingRow {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
 }
 
 .heading {
@@ -118,6 +144,7 @@
   grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: start;
   width: 100%;
+  min-height: 54px;
   gap: 11px;
   padding: 13px 10px;
   border: 0;
@@ -211,15 +238,15 @@
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, #78aef5 35%, var(--border));
-  background: color-mix(in srgb, #78aef5 10%, var(--card));
-  color: #78aef5;
+  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, #e6b85c 35%, var(--border));
-  background: color-mix(in srgb, #e6b85c 10%, var(--card));
-  color: #e6b85c;
+  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  color: var(--status-interested);
 }
 
 .statusConverted {
@@ -249,10 +276,23 @@
   font-size: 10px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
   .panel {
-    flex-basis: 100%;
+    flex: 0 0 280px;
+    width: 280px;
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .panel {
+    flex: 1 1 100%;
     width: 100%;
     min-width: 0;
+    border-right: none;
   }
 }

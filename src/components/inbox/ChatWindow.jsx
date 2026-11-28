@@ -8,6 +8,8 @@ export default function ChatWindow({
   conversation,
   onSendMessage,
   isTyping = false,
+  onBack,
+  onOpenDetails,
 }) {
   const [messageText, setMessageText] = useState("");
   const messagesEndRef = useRef(null);
@@ -59,6 +61,16 @@ export default function ChatWindow({
   return (
     <section className={styles.window} aria-label={`Chat with ${conversation.name}`}>
       <header className={styles.header}>
+        {onBack && (
+          <button
+            type="button"
+            className={styles.backButton}
+            onClick={onBack}
+            aria-label="Back to conversation list"
+          >
+            &#8592;
+          </button>
+        )}
         <span className={styles.avatar} aria-hidden="true">
           {initials}
         </span>
@@ -75,6 +87,16 @@ export default function ChatWindow({
         >
           {status}
         </span>
+        {onOpenDetails && (
+          <button
+            type="button"
+            className={styles.infoButton}
+            onClick={onOpenDetails}
+            aria-label="View customer details"
+          >
+            i
+          </button>
+        )}
       </header>
 
       <div className={styles.messages} aria-live="polite">

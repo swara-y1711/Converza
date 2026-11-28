@@ -13,6 +13,31 @@
   margin-bottom: 28px;
 }
 
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--border);
+}
+
 .heading {
   color: var(--text);
   font-size: 26px;
@@ -41,6 +66,7 @@
   color: var(--on-accent);
   font-size: 11px;
   font-weight: 700;
+  cursor: pointer;
   transition:
     filter 150ms ease,
     transform 150ms ease;
@@ -233,6 +259,7 @@
 .tableScroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table {
@@ -320,15 +347,15 @@
 }
 
 .statusContacted {
-  border-color: color-mix(in srgb, #78aef5 35%, var(--border));
-  background: color-mix(in srgb, #78aef5 10%, var(--card));
-  color: #78aef5;
+  border-color: color-mix(in srgb, var(--status-contacted) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-contacted) 10%, var(--card));
+  color: var(--status-contacted);
 }
 
 .statusInterested {
-  border-color: color-mix(in srgb, #e6b85c 35%, var(--border));
-  background: color-mix(in srgb, #e6b85c 10%, var(--card));
-  color: #e6b85c;
+  border-color: color-mix(in srgb, var(--status-interested) 35%, var(--border));
+  background: color-mix(in srgb, var(--status-interested) 10%, var(--card));
+  color: var(--status-interested);
 }
 
 .statusConverted {
@@ -399,54 +426,46 @@
   }
 }
 
-@media (max-width: 480px) {
-  .header {
-    align-items: flex-start;
-    margin-bottom: 22px;
+@media (max-width: 768px) {
+  .menuButton {
+    display: inline-flex;
   }
+}
 
-  .addLeadButton {
-    min-height: 36px;
-    padding: 0 10px;
-  }
-
-  .heading {
-    font-size: 23px;
-  }
-
+@media (max-width: 540px) {
   .statistics {
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .card {
-    min-height: 110px;
-    padding: 16px;
+    min-height: 98px;
+    padding: 14px;
   }
 
   .value {
-    margin-top: 14px;
-    font-size: 26px;
+    margin-top: 10px;
+    font-size: 24px;
   }
 
-  .leadsSection {
-    margin-top: 22px;
-    margin-right: -12px;
-    margin-left: -12px;
-    border-radius: 10px;
+  .header {
+    align-items: flex-start;
+    margin-bottom: 20px;
   }
 
-  .tableHeader {
-    padding: 16px 14px;
+  .heading {
+    font-size: 22px;
   }
 
   .controls {
-    align-items: stretch;
     flex-direction: column;
+    align-items: stretch;
   }
 
   .searchBox,
   .filterControl {
     width: 100%;
+    min-width: 0;
   }
 
   .filterControl select {
@@ -455,6 +474,6 @@
   }
 
   .table {
-    min-width: 760px;
+    min-width: 700px;
   }
 }
