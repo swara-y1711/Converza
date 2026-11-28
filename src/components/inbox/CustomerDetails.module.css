@@ -12,6 +12,7 @@
 
 .panelHeader {
   display: flex;
+  min-height: 76px;
   align-items: center;
   justify-content: space-between;
   padding: 16px 18px;
@@ -60,6 +61,12 @@
 
 .closeButton:hover {
   background: var(--border);
+}
+
+.backButton:focus-visible,
+.closeButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .profile {

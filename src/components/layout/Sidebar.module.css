@@ -156,10 +156,12 @@
     width: 280px;
     max-width: 85vw;
     box-shadow: var(--shadow);
+    visibility: hidden;
     transform: translateX(-100%);
   }
 
   .sidebarOpen {
+    visibility: visible;
     transform: translateX(0);
   }
 

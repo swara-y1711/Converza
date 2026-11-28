@@ -41,6 +41,12 @@
   background: var(--border);
 }
 
+.menuButton:focus-visible,
+.conversation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .headingRow {
   display: flex;
   flex: 1;
@@ -274,6 +280,13 @@
   height: 18px;
   padding: 0 5px;
   font-size: 10px;
+}
+
+.emptyState {
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
 }
 
 @media (max-width: 1024px) {

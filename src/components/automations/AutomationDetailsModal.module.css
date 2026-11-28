@@ -13,7 +13,8 @@
 
 .modal {
   width: min(100%, 560px);
-  overflow: hidden;
+  max-height: min(820px, calc(100vh - 48px));
+  overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 15px;
   background: var(--panel);
@@ -244,6 +245,7 @@
   }
 
   .modal {
+    max-height: calc(100vh - 24px);
     border-radius: 13px;
   }
 

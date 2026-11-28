@@ -64,9 +64,12 @@ export default function ConversationList({
         {filteredConversations.map((conversation) => {
           const status = getLeadStatus(conversation.status);
           const initials = conversation.name
-            .split(" ")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
             .map((part) => part[0])
-            .join("");
+            .join("")
+            .toUpperCase();
           const isSelected = selectedId === conversation.id;
 
           return (
@@ -112,6 +115,9 @@ export default function ConversationList({
             </li>
           );
         })}
+        {filteredConversations.length === 0 && (
+          <li className={styles.emptyState}>No matching conversations.</li>
+        )}
       </ul>
     </aside>
   );

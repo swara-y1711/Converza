@@ -58,12 +58,14 @@ export default function Sidebar({ view, setView, isOpen = false, onClose = () =>
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  // Handle Escape key and body scroll lock when mobile drawer is open
+  // Handle Escape key, focus management, and body scroll lock when mobile drawer is open
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    sidebarRef.current?.querySelector("button")?.focus();
 
     function handleKeyDown(event) {
       if (event.key === "Escape") {
@@ -75,6 +77,7 @@ export default function Sidebar({ view, setView, isOpen = false, onClose = () =>
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus?.();
     };
   }, [isOpen, onClose]);
 
@@ -118,6 +121,7 @@ export default function Sidebar({ view, setView, isOpen = false, onClose = () =>
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
+              aria-current={view === item.id ? "page" : undefined}
               className={`${styles.navItem} ${
                 view === item.id ? styles.active : ""
               }`}
