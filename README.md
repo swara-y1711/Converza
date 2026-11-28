@@ -1,36 +1,211 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Converza — WhatsApp CRM & Automation Dashboard
+
+<p align="center">
+  **Turn conversations into customers.**
+</p>
+
+<p align="center">
+  A modern, responsive CRM dashboard designed to simplify customer conversations, manage leads, and organize follow-ups in one place.
+</p>
+
+---
+
+## Overview
+
+**Converza** is a frontend-focused CRM dashboard concept built to demonstrate how businesses can manage customer interactions and sales activities through a unified interface.
+
+It brings together an interactive messaging inbox, lead management, follow-up tracking, and workflow automation in a clean SaaS-style experience.
+
+The project focuses on practical frontend development, reusable components, responsive layouts, interactive UI, and persistent client-side state.
+
+## Live Demo
+
+- **Live Application:** [Add your Vercel deployment URL]
+- **GitHub Repository:** [Add your GitHub repository URL]
+
+## Key Features
+
+### 1. Interactive Inbox
+
+- Three-panel messaging interface.
+- Conversation list with search and selection.
+- Interactive chat window with message history.
+- Send messages and receive simulated customer replies.
+- Lead status updates synchronized across the interface.
+
+### 2. Lead Management
+
+- View and manage customer leads.
+- Add new leads through a form.
+- Search and filter leads.
+- Track lead statuses: New, Contacted, Interested, and Converted.
+- View customer information and deal details.
+
+### 3. Follow-up Management
+
+- Create follow-up tasks for existing leads.
+- Assign a task description and due date.
+- View pending and completed follow-ups.
+- Mark tasks as completed.
+- Persist follow-up data locally.
+
+### 4. Workflow Automations
+
+- View predefined automation workflows.
+- Activate or pause individual workflows.
+- Explore workflow details through an interactive modal.
+- Simulated automation data for demonstration purposes.
+
+### 5. User Experience
+
+- Dark and light themes.
+- Responsive layouts for desktop, tablet, and mobile.
+- Mobile navigation drawer.
+- Interactive modals and form validation.
+- Keyboard accessibility and focus-visible states.
+- Subtle transitions and micro-interactions.
+
+## Tech Stack
+
+| Technology                  | Purpose                           |
+| --------------------------- | --------------------------------- |
+| Next.js                     | React-based application framework |
+| React                       | Component-based UI development    |
+| JavaScript                  | Application logic                 |
+| CSS Modules                 | Component-level styling           |
+| CSS                         | Responsive layouts and animations |
+| localStorage                | Client-side data persistence      |
+| Lucide React (if installed) | Interface icons                   |
+
+## Project Structure
+
+```text
+converza/
+├── public/
+│   └── assets/
+├── src/
+│   ├── app/
+│   │   ├── layout.js
+│   │   ├── page.js
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── inbox/
+│   │   ├── leads/
+│   │   ├── followups/
+│   │   └── automations/
+│   └── lib/
+│       ├── storage.js
+│       └── storageKeys.js
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+_The structure above is a simplified overview; component filenames may vary._
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+- Git
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**2. Navigate to the project**
+
+```bash
+cd converza
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**5. Open the application**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Visit `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Production Build
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Design Approach
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Converza uses a minimal dark SaaS visual identity with charcoal backgrounds, subtle borders, and lime-green accents.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The interface is designed around:
 
-## Deploy on Vercel
+- Clear visual hierarchy.
+- Consistent spacing and typography.
+- Reusable UI components.
+- Responsive navigation.
+- Accessible interactive elements.
+- Minimal visual clutter.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The objective was to create an interface that feels intuitive, practical, and suitable for a modern customer relationship management product.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Implementation Notes
+
+Converza is a **frontend demonstration project**.
+
+- Application data is stored in browser localStorage.
+- Customer conversations and automated replies are simulated.
+- Workflow automations are demonstration interactions.
+- No live WhatsApp API, backend, database, or real message delivery is connected.
+
+This keeps the project focused on frontend functionality and user experience.
+
+## What I Learned
+
+- Building a multi-page application using Next.js and React.
+- Managing shared state across interconnected components.
+- Creating reusable and modular UI components.
+- Implementing CRUD-style interactions on the frontend.
+- Persisting application state using localStorage.
+- Designing responsive interfaces using CSS.
+- Handling forms, validation, modals, and keyboard interactions.
+- Testing application behavior across different screen sizes and themes.
+
+## Future Scope
+
+- Integration with the WhatsApp Business API.
+- Backend services and database integration.
+- User authentication and role-based access.
+- Real-time messaging and notifications.
+- Server-side workflow execution.
+
+## Author
+
+**[Your Full Name]**
+
+Frontend Developer | Computer Science Student
+
+- **GitHub:** [Your GitHub Profile]
+- **LinkedIn:** [Your LinkedIn Profile]
+- **Email:** [Your Professional Email]
+
+---
+
+<p align="center">
+  **Converza — Turn conversations into customers.**
+</p>
