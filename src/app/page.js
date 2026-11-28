@@ -10,6 +10,7 @@ import { Toast } from "@/components/inbox/InboxEffects";
 import FollowUps from "@/components/followups/FollowUps";
 import Leads from "@/components/leads/Leads";
 import Automations from "@/components/automations/Automations";
+import OpeningSplash from "@/components/layout/OpeningSplash";
 import initialConversations from "@/components/inbox/conversations";
 import { LEAD_STATUSES } from "@/components/inbox/leadStatuses";
 import {
@@ -315,6 +316,7 @@ export default function Home() {
         )}
       </main>
       <Toast message={toast} />
+      <OpeningSplash />
     </div>
   );
 }
